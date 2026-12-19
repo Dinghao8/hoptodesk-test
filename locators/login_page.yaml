@@ -1,0 +1,19 @@
+# 登录页元素仓库。定位优先级：content-desc > resource-id > uiautomator > xpath
+# 探针跑完后从 reports/probe/login_page.yaml 里摘取推荐定位器填到这里
+login_page:
+  username_input:
+    by: id
+    value: "com.hoptodesk.app:id/et_username"
+    desc: 用户名输入框
+  password_input:
+    by: id
+    value: "com.hoptodesk.app:id/et_password"
+    desc: 密码输入框
+  login_btn:
+    by: accessibility_id
+    value: "login_submit"
+    desc: 登录按钮
+  welcome_label:
+    by: uiautomator
+    value: 'new UiSelector().textContains("欢迎")'
+    desc: 欢迎语

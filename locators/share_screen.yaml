@@ -1,0 +1,53 @@
+# 共享屏幕模块元素仓库。
+# 全部使用 AppiumBy.ANDROID_UIAUTOMATOR（需求指定）。
+# 注意：descriptionContains 需配合 className 限定，避免匹配到含相同关键词的说明文本。
+# 例如「屏幕录制」同时出现在页面标题里，必须用 className("android.widget.Switch") 收窄。
+share_screen:
+  tab_share:
+    by: uiautomator
+    value: 'new UiSelector().descriptionContains("第 3 个标签")'
+    desc: 底部导航-共享屏幕标签
+  page_title:
+    by: uiautomator
+    value: 'new UiSelector().descriptionContains("启动服务")'
+    desc: 页面标题说明（含"共享屏幕/启动服务"）
+  permission_info:
+    by: uiautomator
+    value: 'new UiSelector().descriptionContains("当前安卓版本不支持音频录制")'
+    desc: 权限说明区
+  start_btn:
+    by: uiautomator
+    value: 'new UiSelector().className("android.widget.Button").descriptionContains("开始共享屏幕")'
+    desc: 开始共享屏幕按钮
+  stop_btn:
+    by: uiautomator
+    value: 'new UiSelector().className("android.widget.Button").descriptionContains("停止共享屏幕")'
+    desc: 停止共享屏幕按钮
+  device_info:
+    by: uiautomator
+    value: 'new UiSelector().descriptionContains("一次性密码")'
+    desc: 共享中的设备信息卡（ID/一次性密码/就绪）
+  switch_screen_record:
+    by: uiautomator
+    value: 'new UiSelector().className("android.widget.Switch").descriptionContains("屏幕录制")'
+    desc: 屏幕录制开关
+  switch_input:
+    by: uiautomator
+    value: 'new UiSelector().className("android.widget.Switch").descriptionContains("输入控制")'
+    desc: 输入控制开关
+  switch_file:
+    by: uiautomator
+    value: 'new UiSelector().className("android.widget.Switch").descriptionContains("传输文件")'
+    desc: 传输文件开关
+  switch_clipboard:
+    by: uiautomator
+    value: 'new UiSelector().className("android.widget.Switch").descriptionContains("启用剪贴板")'
+    desc: 启用剪贴板开关
+  input_dialog_title:
+    by: uiautomator
+    value: 'new UiSelector().descriptionContains("如何获取安卓的输入权限")'
+    desc: 输入权限说明弹窗标题
+  dialog_cancel_btn:
+    by: uiautomator
+    value: 'new UiSelector().className("android.widget.Button").descriptionContains("取消")'
+    desc: 弹窗取消按钮

@@ -1,0 +1,21 @@
+# 登录模块用例数据：tests/test_login.py 自动参数化。
+# ${user.name} / ${user.pwd} 取自 conf/env.yaml 的 test_users 池
+case_login_ok:
+  title: 正确账号登录成功
+  desc: 冒烟主路径
+  steps:
+    - { action: launch }
+    - { action: input, locator: login_page.username_input, data: "${user.name}" }
+    - { action: input, locator: login_page.password_input, data: "${user.pwd}" }
+    - { action: click, locator: login_page.login_btn }
+    - { action: assert_text, locator: login_page.welcome_label, expect: "欢迎", desc: 断言欢迎语 }
+
+case_login_wrong_pwd:
+  title: 密码错误给出提示
+  desc: 异常路径
+  steps:
+    - { action: launch }
+    - { action: input, locator: login_page.username_input, data: "${user.name}" }
+    - { action: input, locator: login_page.password_input, data: "wrong_pwd" }
+    - { action: click, locator: login_page.login_btn }
+    - { action: assert_element, locator: login_page.welcome_label, desc: 断言出现错误提示 }

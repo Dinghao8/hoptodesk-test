@@ -1,0 +1,144 @@
+# 共享屏幕模块用例数据。每条用例一个顶层键，断言 2-5 个关键因素。
+# 用例键带数字前缀控制执行顺序：默认态/页面加载在前，开始共享（会授予录屏权限）在最后。
+# 开关初始状态（本机实测，权限未授予时）：屏幕录制=false 输入控制=false 传输文件=true 启用剪贴板=true
+case_1_share_page_loaded:
+  title: 共享屏幕页加载与关键元素
+  desc: 点击底部导航进入共享屏幕页，校验标题说明、权限说明与主按钮
+  steps:
+    - action: click
+      locator: share_screen.tab_share
+      desc: 点击底部导航[共享屏幕]标签
+    - action: assert_attr
+      locator: share_screen.page_title
+      attr: content-desc
+      expect: 共享屏幕
+      desc: 标题说明包含"共享屏幕"
+    - action: assert_attr
+      locator: share_screen.page_title
+      attr: content-desc
+      expect: 启动服务
+      desc: 标题说明包含操作指引"启动服务"
+    - action: assert_attr
+      locator: share_screen.permission_info
+      attr: content-desc
+      expect: 音频录制
+      desc: 权限说明区包含音频录制说明
+    - action: assert_attr
+      locator: share_screen.start_btn
+      attr: enabled
+      expect: "true"
+      desc: 开始共享屏幕按钮可用
+
+case_2_switch_default_state:
+  title: 权限开关默认状态
+  desc: 四个权限开关的出厂默认勾选状态
+  steps:
+    - action: click
+      locator: share_screen.tab_share
+      desc: 点击底部导航[共享屏幕]标签
+    - action: assert_attr
+      locator: share_screen.switch_screen_record
+      attr: checked
+      expect: "false"
+      desc: 屏幕录制默认关闭
+    - action: assert_attr
+      locator: share_screen.switch_input
+      attr: checked
+      expect: "false"
+      desc: 输入控制默认关闭
+    - action: assert_attr
+      locator: share_screen.switch_file
+      attr: checked
+      expect: "true"
+      desc: 传输文件默认开启
+    - action: assert_attr
+      locator: share_screen.switch_clipboard
+      attr: checked
+      expect: "true"
+      desc: 启用剪贴板默认开启
+
+case_3_transfer_file_toggle:
+  title: 传输文件开关切换与恢复
+  desc: 关闭再开启传输文件开关，状态应正确翻转
+  steps:
+    - action: click
+      locator: share_screen.tab_share
+      desc: 点击底部导航[共享屏幕]标签
+    - action: assert_attr
+      locator: share_screen.switch_file
+      attr: checked
+      expect: "true"
+      desc: 前置：传输文件默认开启
+    - action: click
+      locator: share_screen.switch_file
+      desc: 关闭传输文件开关
+    - action: assert_attr
+      locator: share_screen.switch_file
+      attr: checked
+      expect: "false"
+      desc: 关闭后状态为 false
+    - action: click
+      locator: share_screen.switch_file
+      desc: 重新开启传输文件开关（恢复默认）
+    - action: assert_attr
+      locator: share_screen.switch_file
+      attr: checked
+      expect: "true"
+      desc: 恢复后状态为 true
+
+case_4_input_permission_dialog:
+  title: 输入控制触发无障碍权限弹窗
+  desc: 开启输入控制需引导到系统无障碍设置，弹窗出现且可取消
+  steps:
+    - action: click
+      locator: share_screen.tab_share
+      desc: 点击底部导航[共享屏幕]标签
+    - action: assert_attr
+      locator: share_screen.switch_input
+      attr: checked
+      expect: "false"
+      desc: 前置：输入控制默认关闭
+    - action: click
+      locator: share_screen.switch_input
+      desc: 点击输入控制开关
+    - action: assert_element
+      locator: share_screen.input_dialog_title
+      desc: 弹出"如何获取安卓的输入权限"说明弹窗
+    - action: click
+      locator: share_screen.dialog_cancel_btn
+      desc: 点击弹窗[取消]
+    - action: assert_attr
+      locator: share_screen.switch_input
+      attr: checked
+      expect: "false"
+      desc: 取消后开关保持关闭
+
+case_5_start_stop_share:
+  title: 开始/停止共享屏幕主流程
+  desc: 开始共享后按钮翻转为停止并显示设备信息卡，停止后还原
+  steps:
+    - action: click
+      locator: share_screen.tab_share
+      desc: 点击底部导航[共享屏幕]标签
+    - action: tapui
+      locator: share_screen.start_btn
+      desc: 点击[开始共享屏幕]（Flutter 控件需坐标点按）
+    - action: assert_element
+      locator: share_screen.stop_btn
+      desc: 按钮翻转为[停止共享屏幕]
+    - action: assert_attr
+      locator: share_screen.device_info
+      attr: content-desc
+      expect: 一次性密码
+      desc: 设备信息卡显示一次性密码
+    - action: assert_attr
+      locator: share_screen.device_info
+      attr: content-desc
+      expect: 就绪
+      desc: 共享服务状态为"就绪"
+    - action: tapui
+      locator: share_screen.stop_btn
+      desc: 点击[停止共享屏幕]（还原状态）
+    - action: assert_element
+      locator: share_screen.start_btn
+      desc: 停止后恢复[开始共享屏幕]按钮

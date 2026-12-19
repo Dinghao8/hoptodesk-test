@@ -1,0 +1,7 @@
+# 版本基线 2026-10 核实；升级前先确认与 Appium server 3.x 的兼容矩阵
+Appium-Python-Client==5.2.6
+pytest==8.3.5
+allure-pytest==2.13.5
+PyYAML==6.0.2
+loguru==0.7.3
+tenacity==9.0.0
